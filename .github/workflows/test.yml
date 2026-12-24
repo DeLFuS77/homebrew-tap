@@ -1,0 +1,76 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HOMEBREW_NO_ANALYTICS: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Use the recipes of this commit
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"; export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"; fi
+          git checkout -q -B test
+          brew --version
+          brew tap DeLFuS77/tap "$GITHUB_WORKSPACE"
+
+      - name: Install Switch Library Manager Web
+        run: |
+          brew install DeLFuS77/tap/switch-library-manager-web
+          brew test DeLFuS77/tap/switch-library-manager-web
+
+      - name: The service answers
+        run: |
+          SLM_OPEN_BROWSER=false switch-library-manager-web > slmw.log 2>&1 &
+          for _ in $(seq 30); do
+            curl -fsSL -o /dev/null http://localhost:3000 && exit 0
+            sleep 2
+          done
+          cat slmw.log
+          exit 1
+
+      - name: Install NXPress
+        if: runner.os == 'macOS'
+        run: brew install --cask DeLFuS77/tap/nxpress
+
+      - name: NXPress is in Applications and starts
+        if: runner.os == 'macOS'
+        run: |
+          app=/Applications/NXPress.app
+          codesign --verify --deep --strict "$app"
+          xattr "$app"
+          # what the user allows in System Settings the first time
+          xattr -dr com.apple.quarantine "$app"
+          perl -e 'alarm 60; exec @ARGV' nxpress --help > help.txt
+          head -n 5 help.txt
+          test -s help.txt
+
+      - name: Uninstall NXPress
+        if: runner.os == 'macOS'
+        run: |
+          brew uninstall --cask nxpress
+          test ! -e /Applications/NXPress.app
