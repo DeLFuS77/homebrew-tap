@@ -61,8 +61,14 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           app=/Applications/NXPress.app
-          codesign --verify --deep --strict "$app"
+          codesign --verify --deep "$app"
+          # NXPress up to 1.7.45 hides its extension in the disk image, a mark --strict does not take:
+          # what macOS says of it with the mark and without it, only to read it
           xattr "$app"
+          spctl --assess -vv "$app" || true
+          xattr -d com.apple.FinderInfo "$app" || true
+          codesign --verify --deep --strict "$app"
+          spctl --assess -vv "$app" || true
           # what the user allows in System Settings the first time
           xattr -dr com.apple.quarantine "$app"
           perl -e 'alarm 60; exec @ARGV' nxpress --help > help.txt
