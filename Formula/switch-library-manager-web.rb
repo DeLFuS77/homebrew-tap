@@ -10,11 +10,12 @@ class SwitchLibraryManagerWeb < Formula
   end
 
   on_macos do
-    depends_on "vgmstream"
-
     on_arm do
       url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.59/switch-library-manager-web-macos-apple.tar.gz"
       sha256 "9e3d4b6d044560129282ab399cb5685c9eacedbe171ea105f96c5d58046c35b2"
+
+      # on Intel, Homebrew would compile it and all it needs, for hours
+      depends_on "vgmstream"
     end
     on_intel do
       url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.59/switch-library-manager-web-macos-intel.tar.gz"
@@ -50,7 +51,7 @@ class SwitchLibraryManagerWeb < Formula
   end
 
   def caveats
-    <<~EOS
+    text = <<~EOS
       Start it with
         brew services start switch-library-manager-web
       and open http://localhost:3000. The setup code of the first administrator is in
@@ -58,6 +59,13 @@ class SwitchLibraryManagerWeb < Formula
       Settings and data are kept in
         #{var}/switch-library-manager-web
     EOS
+    if OS.mac? && Hardware::CPU.intel?
+      text += <<~EOS
+        To play the music of the games, it needs vgmstream, which Homebrew compiles on Intel (it takes long):
+          brew install vgmstream
+      EOS
+    end
+    text
   end
 
   test do
