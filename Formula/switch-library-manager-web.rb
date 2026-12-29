@@ -1,7 +1,7 @@
 class SwitchLibraryManagerWeb < Formula
   desc "Web app to organize, verify and compress a library of Nintendo Switch games"
   homepage "https://github.com/DeLFuS77/switch-library-manager-web"
-  version "2.0.65"
+  version "2.0.66"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -11,26 +11,26 @@ class SwitchLibraryManagerWeb < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.65/switch-library-manager-web-macos-apple.tar.gz"
-      sha256 "c1e0b3ac6bf2e6f849e6fc8cd0e7496b76714f754eb165ea8337744da1728049"
+      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.66/switch-library-manager-web-macos-apple.tar.gz"
+      sha256 "fe12bd514ff2fdb25f06616b89ed862576486297212f3118d06b58dcbeaf4eee"
 
       # on Intel, Homebrew would compile it and all it needs, for hours
       depends_on "vgmstream"
     end
     on_intel do
-      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.65/switch-library-manager-web-macos-intel.tar.gz"
-      sha256 "a25a35b6f1e6825faf90dd3fbb6e7885efb53e52ea733faf3fc34bc058b97e59"
+      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.66/switch-library-manager-web-macos-intel.tar.gz"
+      sha256 "e860e27f3ed2be3aeda3e3579a9c6b29a51165640d58ce7bbe23b4d6904adb04"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.65/switch-library-manager-web-linux-arm64.tar.gz"
-      sha256 "16c13293decb7855792e9b52722632ef225d2c5cbf1be253c98ba828c18d6b01"
+      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.66/switch-library-manager-web-linux-arm64.tar.gz"
+      sha256 "273160ee6680eb58099f4b907311727a9f9ae5f211ab0295201e06a09521cc0e"
     end
     on_intel do
-      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.65/switch-library-manager-web-linux-x64.tar.gz"
-      sha256 "17e8297896b963d9c2d6eed446012a4cf50349148e13961f0037618c65f576bf"
+      url "https://github.com/DeLFuS77/switch-library-manager-web/releases/download/2.0.66/switch-library-manager-web-linux-x64.tar.gz"
+      sha256 "0deae76bdf725c4c3bb91392c94f6a14b65e4a036891d16f9a9ebb06e39e1985"
     end
   end
 
