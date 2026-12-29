@@ -1,13 +1,13 @@
 cask "nxpress" do
   arch arm: "apple-silicon", intel: "intel"
 
-  version "1.7.46"
+  version "1.7.47"
 
   on_arm do
-    sha256 "2a2da96da2ff0532d89a7da01d13f3157ffec478a343321c3a392ba1d311e54d"
+    sha256 "3d2f5f448c08c891a9c2b33c7f30b637b0c8183fcb476deb9dff4e2ca5eb2cf4"
   end
   on_intel do
-    sha256 "9e21a363ec0ab4f237a6d71495ec120f7e4396aa156d873347761ead41f9a425"
+    sha256 "77c319ecdc2edbdcc886d98e3015bcd6cbb73dc7bbe025013ca855d7a40ade5f"
   end
 
   url "https://github.com/DeLFuS77/NXPress/releases/download/#{version}/nxpress-#{version}-macos-#{arch}.dmg"
